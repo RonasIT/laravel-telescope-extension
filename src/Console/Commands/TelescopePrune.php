@@ -17,6 +17,8 @@ class TelescopePrune extends Command
     const COMMON_TYPES = [
         EntryType::BATCH,
         EntryType::CACHE,
+        EntryType::CLIENT_REQUEST,
+        EntryType::COMMAND,
         EntryType::DUMP,
         EntryType::EVENT,
         EntryType::EXCEPTION,

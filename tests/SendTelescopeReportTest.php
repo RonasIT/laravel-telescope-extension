@@ -87,12 +87,7 @@ class SendTelescopeReportTest extends TestCase
 
         $this->artisan('telescope:send-report');
 
-        // TODO: remove test for Laravel < 13 after increasing the minimum required Laravel version
-        if (version_compare(app()->version(), '13', '<')) {
-            $this->assertNotificationSent('command_legacy');
-        } else {
-            $this->assertNotificationSent('command');
-        }
+        $this->assertNotificationSent('command', [13]);
     }
 
     public function testReportMail()
