@@ -85,6 +85,28 @@ class TelescopePruneTest extends TestCase
             ->assertExitCode(0);
     }
 
+    public function testPruneWithClientRequestSetHours()
+    {
+        $this->mockQueriesWithClientRequestSetHours();
+
+        $this->artisan('telescope:prune --set-hours=client_request:72')
+            ->expectsOutput("Pruning records of type 'client_request' older than 72 hours...")
+            ->expectsOutput('Deleted 40 records.')
+            ->assertExitCode(0);
+    }
+
+    public function testPruneWithSingleSetHoursAndHours()
+    {
+        $this->mockQueriesWithSingleSetHoursAndHours();
+
+        $this->artisan('telescope:prune --set-hours=request:5 --hours=80')
+            ->expectsOutput("Pruning records of type 'request' older than 5 hours...")
+            ->expectsOutput('Deleted 200 records.')
+            ->expectsOutput('Pruning records of other types older than 80 hours...')
+            ->expectsOutput('Deleted 300 records.')
+            ->assertExitCode(0);
+    }
+
     public function testPruneWithUnresolvedException()
     {
         $this->mockQueriesWithUnresolvedException();

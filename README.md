@@ -57,6 +57,8 @@ Here is the list of possible `entry-type` values:
 |----------------------|
 | batch                |
 | cache                |
+| client_request       |
+| command              |
 | dump                 |
 | event                |
 | exception            |
