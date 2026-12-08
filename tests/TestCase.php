@@ -67,7 +67,7 @@ class TestCase extends BaseTestCase
         $app->setBasePath(__DIR__ . '/..');
     }
 
-    protected function assertNotificationSent(string $fixtureName, bool $exportMode = false): void
+    protected function assertNotificationSent(string $fixtureName, array $versions = [], bool $exportMode = false): void
     {
         $notifications = Notification::sentNotifications();
 
@@ -92,7 +92,7 @@ class TestCase extends BaseTestCase
 
         $preparedActualData = json_decode(json_encode($actualData), true);
 
-        $this->assertEqualsFixture("notifications/{$fixtureName}", $preparedActualData, $exportMode);
+        $this->assertEqualsVersionedFixture("notifications/{$fixtureName}", $preparedActualData, $versions, $exportMode);
     }
 
     public function assertFixtureWithoutType(string $fixtureName, $data, bool $exportMode = false): void
